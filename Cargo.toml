@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/sim_core"]
+
+# NOTE: apps/game is intentionally NOT a workspace member yet.
+# The simulation core must build fast and fully offline (no crates.io),
+# while the Bevy shell pulls hundreds of crates. Keeping them in separate
+# workspaces (separate lockfiles) lets the core iterate quickly.
+# Once the shell stabilises we can merge them into one workspace.
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
