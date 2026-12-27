@@ -1,0 +1,20 @@
+[package]
+name = "game"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT OR Apache-2.0"
+description = "Bevy presentation shell over sim_core. Contains NO simulation logic of its own."
+
+# Own workspace on purpose: the shell depends on Bevy (hundreds of crates
+# from crates.io), while sim_core must build fast and fully offline.
+# See the root README.
+[workspace]
+
+[dependencies]
+bevy = "0.16"
+sim_core = { path = "../../crates/sim_core" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

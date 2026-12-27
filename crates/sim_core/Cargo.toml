@@ -1,0 +1,16 @@
+[package]
+name = "sim_core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT OR Apache-2.0"
+description = "Deterministic simulation core: world generation, hierarchical time, events, chronicle. Zero external dependencies — builds fully offline."
+
+[dependencies]
+# Deliberately empty. The core must not depend on Bevy, serde or anything else:
+# it has to build anywhere (CI, offline, WASM later) and stay auditable.
+# Serialization is hand-rolled and versioned (see src/save.rs).
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
